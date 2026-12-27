@@ -69,7 +69,8 @@ class EventControllerTest {
     void getEventDetail_returns200WithDetail() throws Exception {
         // given
         String contentId = "2991394";
-        given(eventQueryService.getEventDetail(contentId)).willReturn(buildEventDetailResult(contentId));
+        EventDetailResult detail = buildEventDetailResult(contentId);
+        given(eventQueryService.getEventDetail(contentId)).willReturn(detail);
 
         // when & then
         mockMvc.perform(get("/api/v1/events/{contentId}", contentId))
